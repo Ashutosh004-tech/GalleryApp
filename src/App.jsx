@@ -12,16 +12,22 @@ export default function App() {
     setItems(respones.data);
   };
 
-  let userData = "No user Data";
+  let userData = "Click on the button to get images";
 
   if (items.length > 0) {
     userData = items.map((el, idx) => {
       return (
-        <div key={idx}>
-          <div>
+        <div
+          key={idx}
+          className=" transition ease-in  duration-150 hover:bg-gray-200 hover:text-pink-400 rounded-xl"
+        >
+          <div className="h-100 w-100 p-2 m-2">
             <img src={el.download_url} alt="" className="h-[400px] w-[400px]" />
           </div>
-          <h1>{el.author}</h1>
+          <h1 className="p-2 m-2 text-3xl">
+            <span className="text-blue-400">Author : </span>
+            {el.author}
+          </h1>
         </div>
       );
     });
@@ -29,20 +35,28 @@ export default function App() {
 
   return (
     <>
-      <Navbar />
-      <div className="w-full h-screen bg-gray-200 ">
-        {!items.length ? (
-          <button
-            onClick={getRespones}
-            className="bg-green-300 p-4 rounded-3xl m-3"
-          >
-            GET Data
-          </button>
-        ) : (
-          ""
-        )}
+      <div className="w-full h-full absolute top-20">
+        <Navbar />
 
-        <div>{userData}</div>
+        {!items.length ? (
+          <div className="">
+            <div className="left">
+              <button
+                onClick={getRespones}
+                className="bg-green-600 p-4 rounded-3xl m-3 text-white transition duration-150 ease-in hover:bg-blue-800"
+              >
+                Explore
+              </button>
+            </div>
+            <div className="right">
+              <h4>Hii right</h4>
+            </div>
+          </div>
+        ) : (
+          <div className="flex flex-wrap p-2 items-center justify-center">
+            {userData}
+          </div>
+        )}
       </div>
     </>
   );
