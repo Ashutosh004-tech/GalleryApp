@@ -10,7 +10,7 @@ export default function App() {
 
   const getRespones = async () => {
     const respones = await axios.get(
-      "https://picsum.photos/v2/list?page=2&limit=35",
+      "https://picsum.photos/v2/list?page=2&limit=37",
     );
     setItems(respones.data);
   };
