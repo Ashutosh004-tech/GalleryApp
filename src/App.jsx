@@ -22,7 +22,7 @@ export default function App() {
       return (
         <div
           key={idx}
-          className=" transition ease-in  duration-150 hover:bg-gray-200 hover:text-pink-400 rounded-xl"
+          className=" transition ease-in duration-150 hover:bg-gray-200 hover:text-pink-400 rounded-xl m-2"
         >
           <div className="h-100 w-100 p-2 m-2">
             <img src={el.download_url} alt="" className="h-[400px] w-[400px]" />
