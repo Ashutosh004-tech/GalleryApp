@@ -13,7 +13,7 @@ export default function Navbar() {
             className="flex-1 px-5 py-3 bg-transparent outline-none text-gray-800 placeholder-gray-600 transition-all duration-300 hover:bg-gray-300"
           />
 
-          <button className="px-6 py-3 bg-pink-500 text-white font-medium hover:bg-pink-600  transition duration-300">
+          <button className="px-6 py-3 bg-pink-600 text-white font-medium hover:bg-pink-300 cursor-pointer transition duration-300">
             Search
           </button>
         </div>

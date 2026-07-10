@@ -37,7 +37,7 @@ export default function Home(props) {
 
           <button
             onClick={props.getRespones}
-            className="mt-10 w-full lg:w-[90%] px-8 py-4 rounded-full bg-black text-white font-semibold text-lg shadow-lg transition-all duration-300 hover:bg-zinc-800"
+            className="mt-10 w-full cursor-pointer lg:w-[90%] px-8 py-4 rounded-full bg-black text-white font-semibold text-lg shadow-lg transition-all duration-300 hover:bg-zinc-800"
           >
             Explore Now
           </button>

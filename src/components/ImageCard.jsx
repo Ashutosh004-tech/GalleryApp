@@ -23,14 +23,14 @@ export default function ImageCard(props) {
         {crnPage == 1 ? (
           ""
         ) : (
-          <button className="bg-blue-500 p-4 rounded text-white transition-all duration-300 hover:bg-gray-400 hover:shadow-2xl" onClick={prevPage}>
+          <button className="bg-blue-500 p-4 cursor-pointer rounded text-white transition-all duration-300 hover:bg-gray-400 hover:shadow-2xl" onClick={prevPage}>
             Previous
           </button>
         )}
 
         <h2 className="text-3xl p-2 bg-gray border rounded bg-pink-200 text-white px-4">{crnPage}</h2>
         {end < lastPage ? (
-          <button className="bg-green-300 p-4 rounded text-white transition-all duration-300 hover:bg-gray-400 hover:shadow-2xl" onClick={nextPage}>
+          <button className="bg-green-300 p-4 cursor-pointer rounded text-white transition-all duration-300 hover:bg-gray-400 hover:shadow-2xl" onClick={nextPage}>
             Next
           </button>
         ) : (
