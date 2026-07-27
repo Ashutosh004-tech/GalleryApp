@@ -21,46 +21,122 @@ export default function Home(props) {
   ];
   return (
     <>
-      <div className="flex flex-col lg:flex-row min-h-screen mt-20 w-full p-6 gap-8">
-        {/* Left Section */}
-        <div className="w-full lg:w-[35%] flex flex-col justify-center">
-          <h3 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-mono leading-tight">
-            Welcome to the <span className="text-gray-600">Image</span> world,
-          </h3>
+      <div className="relative min-h-screen w-full overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50 px-5 py-12 sm:px-8 lg:px-12">
+        {/* Decorative background */}
+        <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-blue-300/20 blur-3xl" />
+        <div className="pointer-events-none absolute -right-32 bottom-10 h-96 w-96 rounded-full bg-purple-300/20 blur-3xl" />
 
-          <p className="mt-4 text-lg sm:text-2xl lg:text-3xl">
-            <span className="font-bold font-mono text-blue-400">
-              Gallery App
-            </span>
-            - Explore and discover beautiful images in one place.
-          </p>
+        <div className="relative mx-auto mt-16 flex max-w-[1500px] flex-col gap-12 lg:flex-row lg:items-center">
+          {/* Left Section */}
+          <div className="w-full lg:sticky lg:top-28 lg:w-[36%] lg:self-start">
+            <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm backdrop-blur-md">
+              <span className="h-2 w-2 rounded-full bg-blue-500" />
+              Creative image collection
+            </div>
 
-          <button
-            onClick={props.getRespones}
-            className="mt-10 w-full cursor-pointer lg:w-[90%] px-8 py-4 rounded-full bg-black text-white font-semibold text-lg shadow-lg transition-all duration-300 hover:bg-zinc-800"
-          >
-            Explore Now
-          </button>
-        </div>
+            <h1 className="mt-7 text-4xl font-black leading-[1.08] tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
+              Discover a world of{" "}
+              <span className="bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-600 bg-clip-text text-transparent">
+                visual stories.
+              </span>
+            </h1>
 
-        {/* Right Section */}
-        <div className="w-full lg:w-[65%] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {items.map((el, idx) => (
-            <div
-              key={idx}
-              className="relative overflow-hidden rounded-2xl h-[600px] hover:opacity-90"
+            <p className="mt-6 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
+              Explore beautiful photography, inspiring places and unforgettable
+              moments—all collected in one modern gallery.
+            </p>
+
+            <button
+              type="button"
+              onClick={props.getRespones}
+              className="group mt-9 inline-flex w-full cursor-pointer items-center justify-center gap-3 rounded-full bg-slate-950 px-8 py-4 text-base font-semibold text-white shadow-xl shadow-slate-950/20 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-600 hover:shadow-blue-600/25 sm:w-auto"
             >
-              <img src={el.img} alt="" className="w-full h-full object-cover" />
+              Explore Gallery
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <path
+                  d="M5 12h14M13 6l6 6-6 6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
 
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+            <div className="mt-10 flex items-center gap-8 border-t border-slate-200 pt-6">
+              <div>
+                <p className="text-2xl font-bold text-slate-950">
+                  {items.length}+
+                </p>
+                <p className="text-sm text-slate-500">Collections</p>
+              </div>
 
-              <div className="absolute bottom-0 p-5 text-white">
-                <h2 className="text-xl font-bold mb-2">{el.heading}</h2>
+              <div className="h-10 w-px bg-slate-200" />
 
-                <p className="text-sm opacity-90">{el.about}</p>
+              <div>
+                <p className="text-2xl font-bold text-slate-950">HD</p>
+                <p className="text-sm text-slate-500">Quality images</p>
               </div>
             </div>
-          ))}
+          </div>
+
+          {/* Right Section */}
+          <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:w-[64%]">
+            {items.map((el, idx) => (
+              <article
+                key={el.id ?? `${el.heading}-${idx}`}
+                className={`group relative overflow-hidden rounded-[2rem] bg-slate-200 shadow-lg shadow-slate-900/10 ${
+                  idx % 3 === 0
+                    ? "h-[480px] sm:row-span-2 sm:h-[620px]"
+                    : "h-[300px]"
+                }`}
+              >
+                <img
+                  src={el.img}
+                  alt={el.heading || "Gallery image"}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                />
+
+                {/* Image overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/15 to-transparent transition-colors duration-500 group-hover:from-slate-950/95" />
+
+                {/* Number */}
+                <div className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-black/20 text-sm font-semibold text-white backdrop-blur-md">
+                  {String(idx + 1).padStart(2, "0")}
+                </div>
+
+                {/* Content */}
+                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
+                  <div className="translate-y-2 transition-transform duration-500 group-hover:translate-y-0">
+                    <p className="mb-2 text-xs font-bold uppercase tracking-[0.25em] text-blue-300">
+                      Featured collection
+                    </p>
+
+                    <h2 className="text-2xl font-bold tracking-tight text-white">
+                      {el.heading}
+                    </h2>
+
+                    <p className="mt-3 line-clamp-2 max-w-md text-sm leading-6 text-white/75">
+                      {el.about}
+                    </p>
+
+                    <div className="mt-5 flex items-center gap-2 text-sm font-semibold text-white opacity-0 transition-all duration-500 group-hover:opacity-100">
+                      View collection
+                      <span aria-hidden="true">→</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Border effect */}
+                <div className="pointer-events-none absolute inset-0 rounded-[2rem] ring-1 ring-inset ring-white/20" />
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </>
