@@ -31,7 +31,7 @@ export default function Home(props) {
           <p className="mt-4 text-lg sm:text-2xl lg:text-3xl">
             <span className="font-bold font-mono text-blue-400">
               Gallery App
-            </span>{" "}
+            </span>
             - Explore and discover beautiful images in one place.
           </p>
 
