@@ -6,7 +6,7 @@ export default function Footer() {
         {/* Logo */}
         <div>
           <h2 className="text-3xl font-bold text-pink-500">
-            Gallery App
+            Gallery Com
           </h2>
           <p className="text-gray-900 mt-4 leading-7">
             Discover beautiful photos from around the world. Search,
@@ -21,7 +21,7 @@ export default function Footer() {
           <div className="space-y-3 text-gray-400">
             <p className="flex items-center gap-3 text-black">
               <i className="fa-solid fa-phone text-pink-500"></i>
-              +91 73728 99999
+              +91 73728 08999
             </p>
 
             <p className="flex items-center gap-3 text-black">
