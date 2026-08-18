@@ -1,2 +1,2 @@
 This is a **GALLERY** project
-#WE hope you learn something from it .
+I hope you learn something from it .
